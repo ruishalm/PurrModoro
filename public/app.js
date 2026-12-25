@@ -56,7 +56,7 @@ const ROOM_THEME_CATALOG = [
     id: 'pastel',
     name: 'Tema Doce Pastel',
     chipLabel: '🌸 Pastel',
-    price: 120,
+    price: 260,
     starter: false,
     description: 'Tons suaves de algodão-doce e lavanda para estudar em paz.',
   },
@@ -64,7 +64,7 @@ const ROOM_THEME_CATALOG = [
     id: 'bamboo',
     name: 'Tema Jardim Bamboo',
     chipLabel: '🎋 Bamboo',
-    price: 150,
+    price: 340,
     starter: false,
     description: 'Inspirado em casas de chá com tatame e verde zen.',
   },
@@ -72,9 +72,8 @@ const ROOM_THEME_CATALOG = [
     id: 'halloween',
     name: 'Tema Noite Mística',
     chipLabel: '🎃 Noite',
-    price: 180,
+    price: 450,
     starter: false,
-    premiumOnly: true,
     description: 'Quarto noturno estrelado com lua crescente e clima de bruxinha!',
   },
   {
@@ -138,6 +137,14 @@ const DEFAULT_STATE = {
   loginPromptShownCount: 0,
   lang: null,
   muted: false,
+  antiLer: {
+    intervalMin: 120,
+    activeMs: 0,
+    due: false,
+    snoozeUntil: 0,
+    tutorialDone: false,
+    lastRewardAt: 0,
+  },
 };
 
 // Lado nativo da arte isométrica para itens de parede
@@ -156,25 +163,16 @@ const WALL_NATIVE_SIDE = {
   furn_sec_neon_heart: 'right',
 };
 
-const PREMIUM_ONLY_IDS = new Set([
-  'cat_mochi_box',
-  'cat_evil_box',
-  'cat_zombie',
-  'cat_witch',
-  'pet_bunny',
-  'pet_golden',
-  'pet_zombie_hand',
-  'coffee_moka',
-  'food_ramen',
-  'food_onigiri',
-  'food_ice_cream_tub',
-  'halloween',
-]);
+const PREMIUM_ONLY_IDS = new Set();
 
-function isPremiumLocked(entry) {
-  if (!entry) return false;
-  const requiresPremium = Boolean(entry.premiumOnly || PREMIUM_ONLY_IDS.has(entry.id));
-  return requiresPremium && !state.supporter?.active;
+function isPremiumLocked() {
+  return false;
+}
+
+function getEffectiveFoodPrice(item) {
+  if (!item) return 0;
+  if (item.id === 'coffee_moka' && state.supporter?.active) return 0;
+  return Number(item.price) || 0;
 }
 
 function openPremiumShopPrompt(entry) {
@@ -228,6 +226,7 @@ const timer = {
   totalSeconds: 25 * 60,
   remainingSeconds: 25 * 60,
   running: false,
+  endAt: null,
   intervalId: null,
   cyclesInRound: 0,
 };
@@ -284,7 +283,7 @@ function getHatDef(id) {
   return (catalog.hats || []).find((h) => h.id === id) || null;
 }
 
-const APP_ASSET_VERSION = '0.2.2';
+const APP_ASSET_VERSION = '0.2.3';
 
 function loadImage(src) {
   if (imageCache.has(src)) return imageCache.get(src);
@@ -345,6 +344,10 @@ async function loadState() {
         : null,
     loginPromptShownCount: Number(saved.loginPromptShownCount) || 0,
     lang: saved.lang === 'en' || saved.lang === 'pt' ? saved.lang : null,
+    antiLer: {
+      ...DEFAULT_STATE.antiLer,
+      ...(saved.antiLer && typeof saved.antiLer === 'object' ? saved.antiLer : {}),
+    },
     ownedItems: saved.ownedItems || { ...DEFAULT_STATE.ownedItems },
     placedItems: Array.isArray(saved.placedItems) ? saved.placedItems : [...DEFAULT_STATE.placedItems],
   };
@@ -363,28 +366,6 @@ async function loadState() {
   state.coins = !Number.isFinite(loadedCoins) || loadedCoins >= 900000
     ? 100
     : Math.max(0, Math.floor(loadedCoins));
-  checkLifetimeVipGrant(state);
-}
-
-const LIFETIME_VIP_EMAILS = ['melanciacomics@gmail.com'];
-
-function checkLifetimeVipGrant(st) {
-  if (!st) return;
-  const email = (st.cloudUser?.email || '').trim().toLowerCase();
-  if (LIFETIME_VIP_EMAILS.includes(email)) {
-    if (!st.supporter?.active) {
-      st.supporter = {
-        active: true,
-        since: st.supporter?.since || '2026-11-19T00:00:00.000Z',
-        lastClaimMonth: st.supporter?.lastClaimMonth || null,
-        isLifetime: true,
-      };
-    }
-    if (!Array.isArray(st.unlockedCats)) st.unlockedCats = ['cat_mochi'];
-    if (!st.unlockedCats.includes('cat_chicken')) st.unlockedCats.push('cat_chicken');
-    if (!Array.isArray(st.unlockedPets)) st.unlockedPets = [];
-    if (!st.unlockedPets.includes('pet_chicks')) st.unlockedPets.push('pet_chicks');
-  }
 }
 
 let saveDebounce = null;
@@ -699,15 +680,13 @@ function computeRewardPreview() {
   const mins = getTimerTaskMinutes();
   if (timer.phase === 'focus') {
     const deepBonus =
-      mins >= 45 ? Math.round(mins * 0.4) : mins >= 25 ? Math.round(mins * 0.2) : 0;
-    const base = mins * 2 + deepBonus;
-    const mult = state.activeBuff?.multiplier || 1;
-    return Math.round(base * mult);
+      mins >= 45 ? Math.round(mins * 0.2) : mins >= 25 ? Math.round(mins * 0.1) : 0;
+    const base = mins + deepBonus;
+    const vipMult = state.supporter?.active ? 1.2 : 1;
+    const buffMult = state.activeBuff?.multiplier || 1;
+    return Math.round(base * vipMult * buffMult);
   }
-  if (timer.phase === 'longBreak') {
-    return Math.max(2, Math.round(mins * 1.2));
-  }
-  return Math.max(1, mins);
+  return Math.max(1, Math.floor(mins / 5));
 }
 
 function formatMMSS(totalSec) {
@@ -727,26 +706,33 @@ function setPhase(phase, autoReset = true) {
     const mins = getDurationMinutesForPhase(phase);
     timer.totalSeconds = mins * 60;
     timer.remainingSeconds = timer.totalSeconds;
+    timer.endAt = null;
   }
   updateTimerUI();
 }
 
 function adjustCurrentMinutes(deltaMin) {
   window.purrSound.playClick();
+  if (timer.running && timer.endAt) {
+    timer.remainingSeconds = Math.max(0, Math.ceil((timer.endAt - Date.now()) / 1000));
+  }
   const deltaSec = deltaMin * 60;
   const newRemaining = clamp(timer.remainingSeconds + deltaSec, 60, 180 * 60);
   const diff = newRemaining - timer.remainingSeconds;
   timer.remainingSeconds = newRemaining;
   timer.totalSeconds = Math.max(timer.remainingSeconds, timer.totalSeconds + diff);
 
-  // Se ainda não começou o ciclo, atualiza também a duração padrão dessa fase para conveniência
-  if (!timer.running && Math.abs(timer.totalSeconds - timer.remainingSeconds) < 2) {
+  if (timer.running) {
+    timer.endAt = Date.now() + timer.remainingSeconds * 1000;
+  } else if (Math.abs(timer.totalSeconds - timer.remainingSeconds) < 2) {
+    // Se ainda não começou o ciclo, atualiza também a duração padrão dessa fase para conveniência
     const mins = Math.round(timer.remainingSeconds / 60);
     if (timer.phase === 'focus') state.timerConfig.focusMin = clamp(mins, 1, 180);
     if (timer.phase === 'shortBreak') state.timerConfig.shortMin = clamp(mins, 1, 60);
     if (timer.phase === 'longBreak') state.timerConfig.longMin = clamp(mins, 1, 90);
     timer.totalSeconds = mins * 60;
     timer.remainingSeconds = timer.totalSeconds;
+    timer.endAt = null;
     syncSettingsInputs();
     saveState();
   }
@@ -757,13 +743,18 @@ function startTimer() {
   if (timer.running) return;
   window.purrSound.playClick();
   timer.running = true;
+  timer.endAt = Date.now() + timer.remainingSeconds * 1000;
   clearInterval(timer.intervalId);
-  timer.intervalId = setInterval(tickTimer, 1000);
+  timer.intervalId = setInterval(tickTimer, 250);
   updateTimerUI();
 }
 
 function pauseTimer() {
+  if (timer.running && timer.endAt) {
+    timer.remainingSeconds = Math.max(0, Math.ceil((timer.endAt - Date.now()) / 1000));
+  }
   timer.running = false;
+  timer.endAt = null;
   clearInterval(timer.intervalId);
   timer.intervalId = null;
   updateTimerUI();
@@ -784,6 +775,7 @@ function resetTimer() {
   const mins = getDurationMinutesForPhase(timer.phase);
   timer.totalSeconds = mins * 60;
   timer.remainingSeconds = timer.totalSeconds;
+  timer.endAt = null;
   updateTimerUI();
 }
 
@@ -797,18 +789,23 @@ function giveUpFocus() {
   const mins = getDurationMinutesForPhase('focus');
   timer.totalSeconds = mins * 60;
   timer.remainingSeconds = timer.totalSeconds;
+  timer.endAt = null;
   updateTimerUI();
 }
 
 function tickTimer() {
-  if (!timer.running) return;
-  timer.remainingSeconds -= 1;
-  if (timer.remainingSeconds <= 0) {
+  if (!timer.running || !timer.endAt) return;
+  const nextRemaining = Math.max(0, Math.ceil((timer.endAt - Date.now()) / 1000));
+  if (nextRemaining <= 0) {
     timer.remainingSeconds = 0;
+    timer.endAt = null;
     completeCycle();
     return;
   }
-  updateTimerUI();
+  if (nextRemaining !== timer.remainingSeconds) {
+    timer.remainingSeconds = nextRemaining;
+    updateTimerUI();
+  }
 }
 
 function completeCycle() {
@@ -858,6 +855,10 @@ function completeCycle() {
   updateCoinsUI();
   updateTimerUI();
   renderShop();
+
+  if (finishedPhase === 'focus' && window.purrFlex?.checkBreakPrompt) {
+    window.purrFlex.checkBreakPrompt();
+  }
 
   // Convite fofo "Me leva com você?! *-*" após concluir ciclos (2º ciclo ou a cada 4 ciclos se ainda não logado)
   if (
@@ -925,16 +926,20 @@ function updateTimerUI() {
   const reward = computeRewardPreview();
   const bonusText =
     timer.phase === 'focus' && mins >= 45
-      ? ' <span style="color:#6b8e53">(+40% foco profundo!)</span>'
+      ? ' <span style="color:#6b8e53">(+20% foco profundo!)</span>'
       : timer.phase === 'focus' && mins >= 25
-        ? ' <span style="color:#6b8e53">(+20% bônus foco!)</span>'
+        ? ' <span style="color:#6b8e53">(+10% bônus foco!)</span>'
         : '';
+  const vipText =
+    timer.phase === 'focus' && state.supporter?.active
+      ? ' <span style="color:#c96248">(+20% VIP!)</span>'
+      : '';
   const buffText =
     timer.phase === 'focus' && state.activeBuff
       ? ` <span style="color:#b57b05">(${state.activeBuff.label} café!)</span>`
       : '';
   document.getElementById('rewardPreviewText').innerHTML =
-    `⏱️ Task de <strong>${mins} min</strong> → 🪙 <strong>+${reward} moedas</strong>${bonusText}${buffText}`;
+    `⏱️ Task de <strong>${mins} min</strong> → 🪙 <strong>+${reward} moedas</strong>${bonusText}${vipText}${buffText}`;
 
   // Cycle dots
   const dotsWrap = document.getElementById('cycleDots');
@@ -988,6 +993,7 @@ function applyConfigValues(focusMin, shortMin, longMin, cyclesBeforeLong) {
     const mins = getDurationMinutesForPhase(timer.phase);
     timer.totalSeconds = mins * 60;
     timer.remainingSeconds = timer.totalSeconds;
+    timer.endAt = null;
   }
   saveState();
   updateTimerUI();
@@ -2222,16 +2228,15 @@ function renderShop() {
       }
     } else if (shopCategory === 'food') {
       const isHoldingThis = heldFood && heldFood.id === entry.id;
-      if (premiumLocked) {
-        btn.classList.add('premium-locked');
-        btn.textContent = `🔒 👑 Loja Premium (🪙 ${entry.price})`;
-        btn.onclick = () => openPremiumShopPrompt(entry);
-      } else {
-        btn.innerHTML = isHoldingThis ? '✕ Soltar' : `🪙 ${entry.price} • Pegar`;
-        btn.disabled = !isHoldingThis && state.coins < entry.price;
-        if (isHoldingThis) btn.classList.add('active');
-        btn.onclick = (ev) => startHoldingFood(entry, ev);
-      }
+      const effectivePrice = getEffectiveFoodPrice(entry);
+      btn.innerHTML = isHoldingThis
+        ? '✕ Soltar'
+        : effectivePrice === 0
+          ? '👑 Grátis VIP • Pegar'
+          : `🪙 ${effectivePrice} • Pegar`;
+      btn.disabled = !isHoldingThis && state.coins < effectivePrice;
+      if (isHoldingThis) btn.classList.add('active');
+      btn.onclick = (ev) => startHoldingFood(entry, ev);
     } else {
       const ownedCount = state.ownedItems[entry.id] || 0;
       if (premiumLocked) {
@@ -2347,7 +2352,8 @@ function startHoldingFood(item, ev = null) {
     cancelHeldFood();
     return;
   }
-  if (state.coins < item.price) {
+  const effectivePrice = getEffectiveFoodPrice(item);
+  if (state.coins < effectivePrice) {
     window.purrSound.playClick();
     showCompactSpeech('🪙 Moedinhas insuficientes!');
     return;
@@ -2394,11 +2400,12 @@ function updateHeldFoodCursorPos(clientX, clientY) {
 function consumeFoodByActor(actor, item, alreadyPaid = false) {
   if (!actor || !item) return false;
   if (!alreadyPaid) {
-    if (state.coins < item.price) {
+    const effectivePrice = getEffectiveFoodPrice(item);
+    if (state.coins < effectivePrice) {
       cancelHeldFood();
       return false;
     }
-    state.coins -= item.price;
+    state.coins -= effectivePrice;
   }
 
   window.purrSound.playMeow();
@@ -2535,7 +2542,7 @@ function placeHeldFoodInRoom(clientX, clientY, clickedPlacedUid = null) {
     fz = Math.round(fy) + 1;
   }
 
-  state.coins -= item.price;
+  state.coins -= getEffectiveFoodPrice(item);
   const foodEntry = {
     uid: `food_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
     foodId: item.id,
@@ -2787,6 +2794,7 @@ function syncRoomActors() {
 function createRoomActor(id, kind, config, startX, startY) {
   const el = document.createElement('div');
   el.className = 'room-pet';
+  if (kind === 'cat') el.classList.add('is-main-cat');
   el.style.left = `${startX}%`;
   el.style.top = `${startY}%`;
   el.style.zIndex = String(Math.round(startY));
@@ -3150,6 +3158,13 @@ function updateAnimatedDecorAndPreviews() {
    ============================================================================ */
 
 function bindEvents() {
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && timer.running) tickTimer();
+  });
+  window.addEventListener('focus', () => {
+    if (timer.running) tickTimer();
+  });
+
   // Carinho no gatinho compacto
   document.getElementById('compactPetActor').addEventListener('click', () => {
     spawnCompactHeart();
@@ -3379,6 +3394,9 @@ function bindEvents() {
       }
       if (nextPhase !== timer.phase) {
         setPhase(nextPhase, true);
+        if ((nextPhase === 'shortBreak' || nextPhase === 'longBreak') && window.purrFlex?.checkBreakPrompt) {
+          window.purrFlex.checkBreakPrompt();
+        }
       }
     });
   });
@@ -3724,7 +3742,18 @@ function updateAccountHeaderUI() {
     connArea.classList.toggle('hidden', !state.cloudUser);
   }
   if (userCard && state.cloudUser) {
-    userCard.innerHTML = `✅ Conectado como <strong>${state.cloudUser.name}</strong> (${state.cloudUser.email})<br><small>Último backup: ${new Date(state.cloudUser.syncedAt || Date.now()).toLocaleString()}</small>`;
+    userCard.textContent = '';
+    userCard.appendChild(document.createTextNode('✅ Conectado como '));
+    const strong = document.createElement('strong');
+    strong.textContent = String(state.cloudUser.name || 'Treinador Miau');
+    userCard.appendChild(strong);
+    if (state.cloudUser.email) {
+      userCard.appendChild(document.createTextNode(` (${String(state.cloudUser.email)})`));
+    }
+    userCard.appendChild(document.createElement('br'));
+    const small = document.createElement('small');
+    small.textContent = `Último backup: ${new Date(state.cloudUser.syncedAt || Date.now()).toLocaleString()}`;
+    userCard.appendChild(small);
   }
 }
 
@@ -3764,9 +3793,12 @@ async function handleGoogleSignIn() {
   }
   state.cloudUser = user;
 
+  // Aplica perks vitalícios no servidor (se elegível) antes de puxar o perfil
+  if (window.purrCloud?.syncAccountPerks) {
+    await window.purrCloud.syncAccountPerks();
+  }
   // Primeiro puxa gatinhos, chapéus, móveis e moedas que já estejam salvos na nuvem
   const pullRes = await window.purrCloud.pullFromCloudIntoState(state);
-  checkLifetimeVipGrant(state);
 
   let bonusMsg = pullRes.merged
     ? '☁️ Conta e gatinhos sincronizados da nuvem!'
@@ -3802,6 +3834,9 @@ async function handleGoogleSignIn() {
 
 async function syncCloudNow() {
   if (!state.cloudUser || !window.purrCloud) return;
+  if (window.purrCloud.syncAccountPerks) {
+    await window.purrCloud.syncAccountPerks();
+  }
   const res = await window.purrCloud.pullAndSyncCloudState(state);
   if (res.ok) {
     state.cloudUser.syncedAt = res.syncedAt;
@@ -3949,13 +3984,13 @@ function renderSupportTab() {
       claimBtn.textContent = tc('supportClaimMonthlyBtn');
       statusEl.textContent = canClaimThisMonth
         ? `🎁 Seu presente do Mês ${monthsActive} está pronto para abrir!`
-        : `✓ Presente do mês (${curMonth}) já resgatado! Próximo presente no mês que vem.`;
+        : `✓ Presente do mês (${curMonth}) já resgatado! (+20% moedas e Moka grátis ativos!)`;
     } else {
       subBtn.classList.remove('hidden');
       subBtn.disabled = false;
       subBtn.textContent = `${tc('supportSubscribeBtn')} (${window.purrCloud.formatPrice(plan, lang)})`;
       claimBtn.classList.add('hidden');
-      statusEl.textContent = 'Ao assinar, você libera na hora a Loja Premium, +500 🪙 e 1 presente por mês!';
+      statusEl.textContent = 'Ao assinar, você ganha +20% moedas em todo foco, Cafeteira Moka grátis, +300 🪙 e 1 presente secreto por mês!';
     }
   }
 
@@ -3993,7 +4028,7 @@ function renderSupportTab() {
     secGrid.innerHTML = '';
     if (!sup.active && unlockedCount === 0) {
       secGrid.innerHTML =
-        '<span class="label-sm">🔒 Assine Adote um Dev para desbloquear a Loja Premium e registrar seus presentes mês a mês!</span>';
+        '<span class="label-sm">🔒 Assine Adote um Dev para ganhar +20% moedas em todo foco, Moka grátis e registrar seus presentes mês a mês!</span>';
     } else {
       const totalRows = Math.max(monthsActive, unlockedCount + (canClaimThisMonth ? 1 : 0), 1);
       for (let i = 0; i < totalRows; i++) {
@@ -4009,11 +4044,11 @@ function renderSupportTab() {
         const right = document.createElement('span');
         right.className = 'monthly-gift-reward';
         if (sid) {
-          right.textContent = `${getSecretRewardName(sid)} + 500 🪙`;
+          right.textContent = `${getSecretRewardName(sid)} + 300 🪙`;
         } else if (isCurrentReady) {
-          right.textContent = '🎁 Pronto para abrir (+500 🪙)!';
+          right.textContent = '🎁 Pronto para abrir (+300 🪙)!';
         } else {
-          right.textContent = '🪙 Bônus Mensal VIP (+500 moedas)';
+          right.textContent = '🪙 Bônus Mensal VIP (+300 moedas)';
         }
 
         row.appendChild(left);
@@ -4024,18 +4059,37 @@ function renderSupportTab() {
   }
 }
 
-function claimMonthlySupporterDropUI() {
-  if (!window.purrCloud) return;
+async function claimMonthlySupporterDropUI() {
+  if (!window.purrCloud || !requireLoginForPurchase()) return;
   const curMonth = getCurrentYearMonth();
   if (!state.supporter?.active || state.supporter.lastClaimMonth === curMonth) return;
 
-  state.supporter.lastClaimMonth = curMonth;
-  state.coins += window.purrCloud.SUPPORTER_PLAN.monthlyCoins;
-  const drop = window.purrCloud.grantNextSecretDrop(state, catalog);
+  const btn = document.getElementById('claimMonthlyDropBtn');
+  if (btn) btn.disabled = true;
+
+  let res;
+  try {
+    res = await window.purrCloud.claimMonthlySupporterDrop();
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+
+  if (!res?.ok) {
+    window.purrSound.playSad();
+    const errMsg = `⚠️ ${res?.error || 'Não foi possível resgatar o brinde mensal agora.'}`;
+    if (roomActors[0]) showRoomPetSpeech(roomActors[0], errMsg, 4500);
+    showCompactSpeech(errMsg, 4500);
+    return;
+  }
+
+  const dropId = res.data?.dropId || null;
+  const coinsAdded = Number(res.data?.coinsAdded) || window.purrCloud.SUPPORTER_PLAN.monthlyCoins;
+
+  await window.purrCloud.pullFromCloudIntoState(state);
   window.purrSound.playTimerComplete();
   spawnCoinRain();
-  if (drop?.kind === 'theme') {
-    applyRoomTheme(drop.themeId || 'starlight');
+  if (dropId === 'theme_sec_starlight') {
+    applyRoomTheme('starlight');
   } else {
     renderThemeChips();
   }
@@ -4045,9 +4099,19 @@ function claimMonthlySupporterDropUI() {
   renderInventory();
   renderSupportTab();
 
-  const dropName = drop?.entry?.name || 'Bônus VIP';
+  let dropName = 'Bônus VIP';
+  if (dropId === 'theme_sec_starlight') {
+    dropName = 'Tema Galáxia Lo-Fi (Quarto)';
+  } else if (dropId) {
+    const found =
+      (catalog?.cats || []).find((c) => c.id === dropId) ||
+      (catalog?.hats || []).find((h) => h.id === dropId) ||
+      (catalog?.items || []).find((i) => i.id === dropId);
+    if (found?.name) dropName = found.name;
+  }
+
   if (roomActors[0]) {
-    showRoomPetSpeech(roomActors[0], `🎁 +500 🪙 & Brinde Secreto: ${dropName}! 💖`);
+    showRoomPetSpeech(roomActors[0], `🎁 +${coinsAdded} 🪙 & Brinde Secreto: ${dropName}! 💖`);
   }
   showCompactSpeech(`🎁 Brinde VIP: ${dropName}!`);
 }
@@ -4069,18 +4133,15 @@ async function handleSubscribeAdoptDev() {
       }
       return;
     }
-    if (!res.fallback) {
-      if (roomActors[0]) showRoomPetSpeech(roomActors[0], `⚠️ ${res.error || 'Não foi possível abrir o checkout agora.'}`);
-      return;
-    }
+    const errMsg = `⚠️ ${res.error || 'Não foi possível abrir o checkout agora. Verifique sua conexão e tente novamente.'}`;
+    if (roomActors[0]) showRoomPetSpeech(roomActors[0], errMsg, 4500);
+    showCompactSpeech(errMsg, 4500);
+    return;
   }
 
-  state.supporter = {
-    active: true,
-    since: new Date().toISOString(),
-    lastClaimMonth: null,
-  };
-  claimMonthlySupporterDropUI();
+  const errMsg = '⚠️ Checkout indisponível no momento. Tente novamente em instantes.';
+  if (roomActors[0]) showRoomPetSpeech(roomActors[0], errMsg, 4500);
+  showCompactSpeech(errMsg, 4500);
 }
 
 async function handleBuyCoinPack(pack) {
@@ -4099,20 +4160,15 @@ async function handleBuyCoinPack(pack) {
       }
       return;
     }
-    if (!res.fallback) {
-      if (roomActors[0]) showRoomPetSpeech(roomActors[0], `⚠️ ${res.error || 'Não foi possível abrir o checkout agora.'}`);
-      return;
-    }
+    const errMsg = `⚠️ ${res.error || 'Não foi possível abrir o checkout agora. Verifique sua conexão e tente novamente.'}`;
+    if (roomActors[0]) showRoomPetSpeech(roomActors[0], errMsg, 4500);
+    showCompactSpeech(errMsg, 4500);
+    return;
   }
 
-  state.coins += pack.coins;
-  window.purrSound.playCoin();
-  spawnCoinRain();
-  saveState(true);
-  updateCoinsUI();
-  renderShop();
-  if (roomActors[0]) showRoomPetSpeech(roomActors[0], `🪙 +${pack.coins} moedas creditadas!`);
-  showCompactSpeech(`🪙 +${pack.coins} moedas!`);
+  const errMsg = '⚠️ Checkout indisponível no momento. Tente novamente em instantes.';
+  if (roomActors[0]) showRoomPetSpeech(roomActors[0], errMsg, 4500);
+  showCompactSpeech(errMsg, 4500);
 }
 
 function applyLanguageUI() {
@@ -4224,20 +4280,23 @@ async function init() {
   initWebPromoBanner();
   checkAppUpdates();
   if (state.cloudUser && window.purrCloud?.pullAndSyncCloudState) {
-    window.purrCloud.pullAndSyncCloudState(state).then((res) => {
-      if (res?.merged) {
-        normalizePlacedItemsForIsometricRoom();
-        applyRoomTheme(state.roomTheme || 'cozy');
-        syncRoomActors();
-        updateCoinsUI();
-        updateAccountHeaderUI();
-        renderStreakUI();
-        renderInventory();
-        renderShop();
-        renderSupportTab();
-        saveState(true);
-      }
-    }).catch(() => {});
+    (window.purrCloud.syncAccountPerks ? window.purrCloud.syncAccountPerks() : Promise.resolve())
+      .then(() => window.purrCloud.pullAndSyncCloudState(state))
+      .then((res) => {
+        if (res?.merged) {
+          normalizePlacedItemsForIsometricRoom();
+          applyRoomTheme(state.roomTheme || 'cozy');
+          syncRoomActors();
+          updateCoinsUI();
+          updateAccountHeaderUI();
+          renderStreakUI();
+          renderInventory();
+          renderShop();
+          renderSupportTab();
+          saveState(true);
+        }
+      })
+      .catch(() => {});
   }
   setCompactCollapsed(Boolean(state.compactCollapsed), Boolean(window.purrAPI?.isElectron));
 
@@ -4263,6 +4322,59 @@ async function init() {
   }
 
   requestAnimationFrame(animationLoop);
+
+  if (window.purrFlex?.init) {
+    window.purrFlex.init({
+      getState: () => state,
+      saveLocalAndSync: () => saveState(true),
+      grantFlexCoins: (amount) => {
+        state.coins += amount;
+        window.purrSound.playCoin();
+        spawnCoinRain();
+        updateCoinsUI();
+        renderShop();
+        saveState(true);
+      },
+      isDinoOrChicken: () => isDinoId(state.activeCat) || state.activeCat === 'cat_chicken',
+      drawActiveCompanion: (canvas, frameIdx, mood) => {
+        const catDef = getCatDef(state.activeCat);
+        if (!catDef || !canvas) return;
+        const animKey = mood === 'walk' ? 'walk' : mood === 'cheer' ? 'cheer' : 'idle';
+        const anim = getCatAnimationForState(catDef, animKey);
+        if (!anim) return;
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const count = Math.max(1, Number(anim.frames) || 1);
+        drawCatFrameWithHat(canvas, anim, frameIdx % count, false, null);
+      },
+      isMuted: () => Boolean(window.purrSound?.muted),
+      toggleMute: () => {
+        state.muted = !state.muted;
+        window.purrSound.muted = state.muted;
+        const mBtn = document.getElementById('muteBtn');
+        if (mBtn) mBtn.textContent = state.muted ? '🔇' : '🔊';
+        saveState();
+      },
+      openSupportTab: () => {
+        if (appMode === 'compact') setAppMode('expanded');
+        switchSideTab('support');
+      },
+      gentlePetCall: (msg) => {
+        showCompactSpeech(msg, 5500);
+      },
+      celebratePet: (msg) => {
+        setPetMood('cheer', 5000);
+        showCompactSpeech(msg, 5000);
+        if (roomActors[0]) showRoomPetSpeech(roomActors[0], msg, 5000);
+      },
+      ensureExpanded: () => {
+        if (appMode === 'compact') setAppMode('expanded');
+      },
+    });
+    setInterval(() => {
+      window.purrFlex.tickAntiLer(timer.phase, timer.running);
+    }, 5000);
+  }
 }
 
 init().catch((err) => {

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Tray, Menu, ipcMain, screen, nativeImage, shell, session } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, screen, nativeImage, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 let autoUpdater = null;
@@ -280,12 +280,12 @@ function createWindow() {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
+      backgroundThrottling: false,
     },
   });
 
   mainWindow.setAlwaysOnTop(true, 'screen-saver');
   mainWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
-  session.defaultSession.clearCache().catch(() => {});
   mainWindow.loadFile(path.join(__dirname, 'public', 'index.html'));
 
   mainWindow.on('close', (event) => {
@@ -452,6 +452,19 @@ function registerIpc() {
 
       authWin.loadURL('https://purrrmodoro.web.app/?electron_auth=1', { userAgent: cleanUa });
     });
+  });
+
+  ipcMain.handle('open-external', (_event, url) => {
+    try {
+      const parsed = new URL(String(url || ''));
+      if (parsed.protocol !== 'https:') {
+        return false;
+      }
+      shell.openExternal(parsed.toString());
+      return true;
+    } catch {
+      return false;
+    }
   });
 
   ipcMain.handle('purr:install-update', () => {

@@ -5,7 +5,7 @@
       "name": "Janela Brisa Creme",
       "category": "furniture",
       "subCategory": "janela",
-      "price": 45,
+      "price": 120,
       "image": "assets/items/window_cream.png",
       "width": 61,
       "height": 95,
@@ -17,7 +17,7 @@
       "name": "Janela Madeira Cacau",
       "category": "furniture",
       "subCategory": "janela",
-      "price": 50,
+      "price": 130,
       "image": "assets/items/window_cocoa.png",
       "width": 61,
       "height": 95,
@@ -29,7 +29,7 @@
       "name": "Janela Nuvem Cinza",
       "category": "furniture",
       "subCategory": "janela",
-      "price": 45,
+      "price": 120,
       "image": "assets/items/window_grey.png",
       "width": 61,
       "height": 95,
@@ -41,7 +41,7 @@
       "name": "Janela Carvalho Quente",
       "category": "furniture",
       "subCategory": "janela",
-      "price": 55,
+      "price": 140,
       "image": "assets/items/window_oak.png",
       "width": 61,
       "height": 95,
@@ -53,7 +53,7 @@
       "name": "Caminha Nuvem Azul",
       "category": "furniture",
       "subCategory": "cama",
-      "price": 60,
+      "price": 160,
       "image": "assets/items/bed_blue.png",
       "width": 110,
       "height": 82,
@@ -65,7 +65,7 @@
       "name": "Caminha Grafite",
       "category": "furniture",
       "subCategory": "cama",
-      "price": 60,
+      "price": 160,
       "image": "assets/items/bed_charcoal.png",
       "width": 110,
       "height": 82,
@@ -77,7 +77,7 @@
       "name": "Caminha Vinho Rosé",
       "category": "furniture",
       "subCategory": "cama",
-      "price": 65,
+      "price": 175,
       "image": "assets/items/bed_berry.png",
       "width": 110,
       "height": 82,
@@ -89,7 +89,7 @@
       "name": "Caminha Musgo Zen",
       "category": "furniture",
       "subCategory": "cama",
-      "price": 65,
+      "price": 175,
       "image": "assets/items/bed_moss.png",
       "width": 110,
       "height": 82,
@@ -101,7 +101,7 @@
       "name": "Casinha Toca Azul",
       "category": "furniture",
       "subCategory": "cama",
-      "price": 95,
+      "price": 250,
       "image": "assets/items/house_cozy.png",
       "width": 62,
       "height": 54,
@@ -113,7 +113,7 @@
       "name": "Arranhador Torre Rosé",
       "category": "furniture",
       "subCategory": "arranhador",
-      "price": 75,
+      "price": 190,
       "image": "assets/items/post_pink.png",
       "width": 64,
       "height": 110,
@@ -125,7 +125,7 @@
       "name": "Arranhador Torre Oliva",
       "category": "furniture",
       "subCategory": "arranhador",
-      "price": 75,
+      "price": 190,
       "image": "assets/items/post_olive.png",
       "width": 64,
       "height": 110,
@@ -137,7 +137,7 @@
       "name": "Arranhador Torre Azul",
       "category": "furniture",
       "subCategory": "arranhador",
-      "price": 75,
+      "price": 190,
       "image": "assets/items/post_blue.png",
       "width": 64,
       "height": 110,
@@ -149,7 +149,7 @@
       "name": "Arranhador Baixo Creme",
       "category": "furniture",
       "subCategory": "arranhador",
-      "price": 40,
+      "price": 110,
       "image": "assets/items/scratch_low_white.png",
       "width": 55,
       "height": 77,
@@ -161,7 +161,7 @@
       "name": "Arranhador Baixo Madeira",
       "category": "furniture",
       "subCategory": "arranhador",
-      "price": 40,
+      "price": 110,
       "image": "assets/items/scratch_low_wood.png",
       "width": 55,
       "height": 77,
@@ -173,7 +173,7 @@
       "name": "Mega Torre 4 Andares",
       "category": "furniture",
       "subCategory": "arranhador",
-      "price": 140,
+      "price": 420,
       "image": "assets/items/tower_deluxe.png",
       "width": 52,
       "height": 108,
@@ -185,7 +185,7 @@
       "name": "Estante Aconchegante",
       "category": "furniture",
       "subCategory": "movel",
-      "price": 110,
+      "price": 240,
       "image": "assets/items/shelf_wood.png",
       "width": 100,
       "height": 128,
@@ -198,7 +198,7 @@
       "name": "Vasinho Suculenta",
       "category": "furniture",
       "subCategory": "planta",
-      "price": 25,
+      "price": 55,
       "image": "assets/items/plant_mini.png",
       "width": 23,
       "height": 29,
@@ -210,7 +210,7 @@
       "name": "Planta Ficus Alta",
       "category": "furniture",
       "subCategory": "planta",
-      "price": 55,
+      "price": 130,
       "image": "assets/items/plant_tall.png",
       "width": 45,
       "height": 108,
@@ -222,7 +222,7 @@
       "name": "Quadro Listras Suaves",
       "category": "furniture",
       "subCategory": "quadro",
-      "price": 35,
+      "price": 80,
       "image": "assets/items/art_stripes.png",
       "width": 41,
       "height": 63,
@@ -234,7 +234,7 @@
       "name": "Quadro Aquarela",
       "category": "furniture",
       "subCategory": "quadro",
-      "price": 35,
+      "price": 80,
       "image": "assets/items/art_abstract.png",
       "width": 38,
       "height": 62,
@@ -246,7 +246,7 @@
       "name": "Quadro Botânico",
       "category": "furniture",
       "subCategory": "quadro",
-      "price": 40,
+      "price": 90,
       "image": "assets/items/art_plant.png",
       "width": 39,
       "height": 89,
@@ -258,7 +258,7 @@
       "name": "Retrato do Mochi",
       "category": "furniture",
       "subCategory": "quadro",
-      "price": 30,
+      "price": 70,
       "image": "assets/items/art_cat_portrait.png",
       "width": 17,
       "height": 32,
@@ -270,7 +270,7 @@
       "name": "Quadrinho Coração",
       "category": "furniture",
       "subCategory": "quadro",
-      "price": 25,
+      "price": 60,
       "image": "assets/items/art_heart_grey.png",
       "width": 17,
       "height": 32,
@@ -282,7 +282,7 @@
       "name": "Quadro Golden Amigo",
       "category": "furniture",
       "subCategory": "quadro",
-      "price": 45,
+      "price": 95,
       "image": "assets/items/art_dog_golden.png",
       "width": 34,
       "height": 45,
@@ -294,7 +294,7 @@
       "name": "Potinho Ração Azul",
       "category": "furniture",
       "subCategory": "potinho",
-      "price": 25,
+      "price": 55,
       "image": "assets/items/bowl_food_blue.png",
       "width": 43,
       "height": 37,
@@ -306,7 +306,7 @@
       "name": "Potinho Água Azul",
       "category": "furniture",
       "subCategory": "potinho",
-      "price": 25,
+      "price": 55,
       "image": "assets/items/bowl_water_blue.png",
       "width": 43,
       "height": 37,
@@ -318,7 +318,7 @@
       "name": "Potinho Ração Lilás",
       "category": "furniture",
       "subCategory": "potinho",
-      "price": 25,
+      "price": 55,
       "image": "assets/items/bowl_food_purple.png",
       "width": 43,
       "height": 37,
@@ -330,7 +330,7 @@
       "name": "Potinho Água Menta",
       "category": "furniture",
       "subCategory": "potinho",
-      "price": 25,
+      "price": 55,
       "image": "assets/items/bowl_water_mint.png",
       "width": 43,
       "height": 37,
@@ -342,7 +342,7 @@
       "name": "Bolinha Sálvia",
       "category": "furniture",
       "subCategory": "brinquedo",
-      "price": 15,
+      "price": 35,
       "image": "assets/items/ball_sage.png",
       "width": 22,
       "height": 20,
@@ -354,7 +354,7 @@
       "name": "Bolinha Índigo",
       "category": "furniture",
       "subCategory": "brinquedo",
-      "price": 15,
+      "price": 35,
       "image": "assets/items/ball_indigo.png",
       "width": 22,
       "height": 20,
@@ -366,7 +366,7 @@
       "name": "Novelo de Lã Vinho",
       "category": "furniture",
       "subCategory": "brinquedo",
-      "price": 20,
+      "price": 45,
       "image": "assets/items/yarn_pink.png",
       "width": 13,
       "height": 13,
@@ -378,7 +378,7 @@
       "name": "Novelo de Lã Azul",
       "category": "furniture",
       "subCategory": "brinquedo",
-      "price": 20,
+      "price": 45,
       "image": "assets/items/yarn_blue.png",
       "width": 13,
       "height": 13,
@@ -390,7 +390,7 @@
       "name": "Ratinho de Pelúcia",
       "category": "furniture",
       "subCategory": "brinquedo",
-      "price": 30,
+      "price": 75,
       "image": "assets/items/toy_mouse_grey.png",
       "width": 27,
       "height": 16,
@@ -402,7 +402,7 @@
       "name": "Varinha Guizo",
       "category": "furniture",
       "subCategory": "brinquedo",
-      "price": 30,
+      "price": 75,
       "image": "assets/items/toy_wand.png",
       "width": 43,
       "height": 14,
@@ -414,7 +414,7 @@
       "name": "Brinquedo Ossinho/Laço",
       "category": "furniture",
       "subCategory": "brinquedo",
-      "price": 20,
+      "price": 45,
       "image": "assets/items/toy_bowtie.png",
       "width": 24,
       "height": 12,
@@ -426,7 +426,7 @@
       "name": "Caveirinha Gótica",
       "category": "furniture",
       "subCategory": "halloween",
-      "price": 45,
+      "price": 105,
       "image": "assets/items/decor_skull.png",
       "width": 17,
       "height": 18,
@@ -438,7 +438,7 @@
       "name": "Velinha Mística",
       "category": "furniture",
       "subCategory": "halloween",
-      "price": 30,
+      "price": 70,
       "image": "assets/items/decor_candle.png",
       "width": 7,
       "height": 12,
@@ -450,7 +450,7 @@
       "name": "Rato Sombrio",
       "category": "furniture",
       "subCategory": "halloween",
-      "price": 40,
+      "price": 90,
       "image": "assets/items/toy_evil_mouse.png",
       "width": 32,
       "height": 22,
@@ -462,7 +462,7 @@
       "name": "Café Latte Art",
       "category": "food",
       "subCategory": "cafe",
-      "price": 20,
+      "price": 18,
       "image": "assets/items/coffee_latte.png",
       "width": 36,
       "height": 30,
@@ -479,7 +479,7 @@
       "name": "Cafeteira Italiana Moka",
       "category": "food",
       "subCategory": "cafe",
-      "price": 35,
+      "price": 36,
       "image": "assets/items/coffee_moka.png",
       "width": 54,
       "height": 66,
@@ -489,15 +489,14 @@
         "type": "coin_multiplier",
         "multiplier": 1.5,
         "label": "+50% moedas"
-      },
-      "premiumOnly": true
+      }
     },
     {
       "id": "food_fish_plate",
       "name": "Prato de Peixinho",
       "category": "food",
       "subCategory": "comida",
-      "price": 15,
+      "price": 25,
       "image": "assets/items/food_fish_plate.png",
       "width": 78,
       "height": 39,
@@ -514,7 +513,7 @@
       "name": "Ração Gourmet",
       "category": "food",
       "subCategory": "comida",
-      "price": 18,
+      "price": 28,
       "image": "assets/items/food_kibble_bag.png",
       "width": 32,
       "height": 43,
@@ -531,7 +530,7 @@
       "name": "Latinha de Salmão",
       "category": "food",
       "subCategory": "comida",
-      "price": 12,
+      "price": 20,
       "image": "assets/items/food_can_salmon.png",
       "width": 36,
       "height": 36,
@@ -548,7 +547,7 @@
       "name": "Franguinho Assado",
       "category": "food",
       "subCategory": "comida",
-      "price": 15,
+      "price": 25,
       "image": "assets/items/food_drumstick.png",
       "width": 48,
       "height": 46,
@@ -565,7 +564,7 @@
       "name": "Mesinha de Centro Cozy",
       "category": "furniture",
       "subCategory": "movel",
-      "price": 70,
+      "price": 180,
       "image": "assets/items/table_coffee_wood.png",
       "width": 76,
       "height": 52,
@@ -578,7 +577,7 @@
       "name": "Aparador Cafeteria",
       "category": "furniture",
       "subCategory": "movel",
-      "price": 85,
+      "price": 210,
       "image": "assets/items/table_side_wood.png",
       "width": 72,
       "height": 64,
@@ -591,7 +590,7 @@
       "name": "Prateleira Flutuante",
       "category": "furniture",
       "subCategory": "movel",
-      "price": 55,
+      "price": 135,
       "image": "assets/items/shelf_wall_wood.png",
       "width": 68,
       "height": 48,
@@ -604,7 +603,7 @@
       "name": "Picolé de Catnip Congelado",
       "category": "food",
       "subCategory": "cafe",
-      "price": 45,
+      "price": 85,
       "image": "assets/items/food_catnip_freeze.png",
       "width": 42,
       "height": 42,
@@ -622,7 +621,7 @@
       "name": "Bubble Tea de Taro",
       "category": "food",
       "subCategory": "cafe",
-      "price": 25,
+      "price": 24,
       "image": "assets/items/coffee_boba.png",
       "width": 42,
       "height": 42,
@@ -640,7 +639,7 @@
       "name": "Matcha Latte Gelado",
       "category": "food",
       "subCategory": "cafe",
-      "price": 30,
+      "price": 28,
       "image": "assets/items/coffee_matcha.png",
       "width": 42,
       "height": 42,
@@ -658,7 +657,7 @@
       "name": "Taiyaki de Chocolate",
       "category": "food",
       "subCategory": "comida",
-      "price": 16,
+      "price": 26,
       "image": "assets/items/food_taiyaki.png",
       "width": 28,
       "height": 28,
@@ -676,7 +675,7 @@
       "name": "Shortcake de Morango",
       "category": "food",
       "subCategory": "comida",
-      "price": 22,
+      "price": 32,
       "image": "assets/items/food_strawberry_cake.png",
       "width": 44,
       "height": 44,
@@ -694,7 +693,7 @@
       "name": "Onigiri de Salmão",
       "category": "food",
       "subCategory": "comida",
-      "price": 14,
+      "price": 22,
       "image": "assets/items/food_onigiri.png",
       "width": 42,
       "height": 42,
@@ -705,15 +704,14 @@
         "happiness": 25,
         "label": "Lanchinho Zen"
       },
-      "description": "Bolinho de arroz com carinha fofa e algas crocantes!",
-      "premiumOnly": true
+      "description": "Bolinho de arroz com carinha fofa e algas crocantes!"
     },
     {
       "id": "food_ramen",
       "name": "Ramen Quentinho",
       "category": "food",
       "subCategory": "comida",
-      "price": 24,
+      "price": 36,
       "image": "assets/items/food_ramen.png",
       "width": 42,
       "height": 42,
@@ -724,15 +722,14 @@
         "happiness": 40,
         "label": "Barriga Quentinha"
       },
-      "description": "Tigela fumegante de lámen com ovo e naruto para recarregar energias!",
-      "premiumOnly": true
+      "description": "Tigela fumegante de lámen com ovo e naruto para recarregar energias!"
     },
     {
       "id": "food_ice_cream_tub",
       "name": "Pote de Sorvete",
       "category": "food",
       "subCategory": "cafe",
-      "price": 110,
+      "price": 210,
       "image": "assets/items/food_ice_cream_tub.png",
       "width": 42,
       "height": 42,
@@ -743,15 +740,14 @@
         "freezes": 3,
         "label": "+3 Escudos ❄️"
       },
-      "description": "Pote cremoso de sorvete: segura até 3 strikes (dias perdidos) da sua Ofensiva Diária!",
-      "premiumOnly": true
+      "description": "Pote cremoso de sorvete: segura até 3 strikes (dias perdidos) da sua Ofensiva Diária!"
     },
     {
       "id": "furn_sec_gold_trophy",
       "name": "Troféu Foco Dourado",
       "category": "furniture",
       "subCategory": "brinquedo",
-      "price": 95,
+      "price": 320,
       "image": "assets/items/furn_sec_gold_trophy.png",
       "width": 44,
       "height": 36,
@@ -763,7 +759,7 @@
       "name": "Fliperama Retrô",
       "category": "furniture",
       "subCategory": "movel",
-      "price": 135,
+      "price": 460,
       "image": "assets/items/furn_sec_arcade.png",
       "width": 108,
       "height": 108,
@@ -775,7 +771,7 @@
       "name": "Bonsai Sakura",
       "category": "furniture",
       "subCategory": "planta",
-      "price": 75,
+      "price": 230,
       "image": "assets/items/furn_sec_sakura_bonsai.png",
       "width": 52,
       "height": 42,
@@ -787,7 +783,7 @@
       "name": "Lâmpada de Lava Mística",
       "category": "furniture",
       "subCategory": "movel",
-      "price": 70,
+      "price": 220,
       "image": "assets/items/furn_sec_lava_lamp.png",
       "width": 36,
       "height": 42,
@@ -799,7 +795,7 @@
       "name": "Vitrola Lo-Fi",
       "category": "furniture",
       "subCategory": "movel",
-      "price": 115,
+      "price": 360,
       "image": "assets/items/furn_sec_gramophone.png",
       "width": 48,
       "height": 52,
@@ -811,7 +807,7 @@
       "name": "Bola de Cristal",
       "category": "furniture",
       "subCategory": "halloween",
-      "price": 85,
+      "price": 260,
       "image": "assets/items/furn_sec_crystal_ball.png",
       "width": 40,
       "height": 34,
@@ -823,7 +819,7 @@
       "name": "Pelúcia Dev Mascote",
       "category": "furniture",
       "subCategory": "brinquedo",
-      "price": 90,
+      "price": 270,
       "image": "assets/items/furn_sec_plush_dev.png",
       "width": 36,
       "height": 34,
@@ -835,7 +831,7 @@
       "name": "Placa Neon Coração",
       "category": "furniture",
       "subCategory": "quadro",
-      "price": 80,
+      "price": 240,
       "image": "assets/items/furn_sec_neon_heart.png",
       "width": 48,
       "height": 42,
@@ -847,7 +843,7 @@
       "name": "Pote Mágico Animado",
       "category": "furniture",
       "subCategory": "halloween",
-      "price": 120,
+      "price": 380,
       "image": "assets/sprites/decor_eye_jar.png",
       "width": 128,
       "height": 128,
@@ -913,7 +909,7 @@
       "name": "Mochi na Caixa",
       "category": "cats",
       "subCategory": "skin",
-      "price": 45,
+      "price": 180,
       "description": "Trabalha com você escondido dentro da caixa de papelão favorita.",
       "animations": {
         "idle": {
@@ -952,15 +948,14 @@
           "fps": 4
         }
       },
-      "previewScale": 2.0,
-      "premiumOnly": true
+      "previewScale": 2
     },
     {
       "id": "cat_pochi_cream",
       "name": "Pochi Latte",
       "category": "cats",
       "subCategory": "skin",
-      "price": 75,
+      "price": 250,
       "description": "Tons de café com leite cremoso e olhar sereno.",
       "animations": {
         "idle": {
@@ -1006,7 +1001,7 @@
       "name": "Frajola Tuxedo",
       "category": "cats",
       "subCategory": "skin",
-      "price": 90,
+      "price": 280,
       "description": "Máscara clássica preta com peitinho branco e gravatinha.",
       "animations": {
         "idle": {
@@ -1052,7 +1047,7 @@
       "name": "Neve Olhos Azuis",
       "category": "cats",
       "subCategory": "skin",
-      "price": 100,
+      "price": 320,
       "description": "Pelagem branca como neve pura e olhos azuis cristalinos.",
       "animations": {
         "idle": {
@@ -1098,7 +1093,7 @@
       "name": "Conde Miau-cula",
       "category": "cats",
       "subCategory": "skin",
-      "price": 120,
+      "price": 420,
       "description": "Capa de vampiro e presinhas fofas para estudar até de madrugada!",
       "animations": {
         "idle": {
@@ -1137,14 +1132,14 @@
           "fps": 7
         }
       },
-      "previewScale": 2.0
+      "previewScale": 2
     },
     {
       "id": "cat_witch",
       "name": "Bruxinho Voador",
       "category": "cats",
       "subCategory": "skin",
-      "price": 150,
+      "price": 520,
       "description": "Flutua na vassoura mágica com chapéu de bruxa perto do seu relógio!",
       "animations": {
         "idle": {
@@ -1183,15 +1178,14 @@
           "fps": 5
         }
       },
-      "previewScale": 1.45,
-      "premiumOnly": true
+      "previewScale": 1.45
     },
     {
       "id": "cat_evil_box",
       "name": "Sombra na Caixa",
       "category": "cats",
       "subCategory": "skin",
-      "price": 110,
+      "price": 380,
       "description": "Gatinho preto de olhos vermelhos vigiando sua produtividade da caixa.",
       "animations": {
         "idle": {
@@ -1230,15 +1224,14 @@
           "fps": 5
         }
       },
-      "previewScale": 2.0,
-      "premiumOnly": true
+      "previewScale": 2
     },
     {
       "id": "cat_zombie",
       "name": "Gato Zumbi Guloso",
       "category": "cats",
       "subCategory": "skin",
-      "price": 135,
+      "price": 460,
       "description": "Ama lanchinhos no potinho e não larga o foco por nada!",
       "animations": {
         "idle": {
@@ -1277,8 +1270,7 @@
           "fps": 5
         }
       },
-      "previewScale": 2.0,
-      "premiumOnly": true
+      "previewScale": 2
     },
     {
       "id": "cat_dino",
@@ -1325,14 +1317,14 @@
           "fps": 5
         }
       },
-      "previewScale": 2.0
+      "previewScale": 2
     },
     {
       "id": "cat_dino_green",
       "name": "Dino Verde Esmeralda",
       "category": "cats",
       "subCategory": "skin",
-      "price": 85,
+      "price": 290,
       "description": "O clássico dinossaurinho pré-histórico em verde esmeralda vibrante!",
       "animations": {
         "idle": {
@@ -1371,14 +1363,14 @@
           "fps": 5
         }
       },
-      "previewScale": 2.0
+      "previewScale": 2
     },
     {
       "id": "cat_sakura",
       "name": "Mochi Sakura Rosa",
       "category": "cats",
       "subCategory": "skin",
-      "price": 95,
+      "price": 320,
       "description": "Aroma suave de primavera e pétalas rosadas.",
       "animations": {
         "idle": {
@@ -1424,7 +1416,7 @@
       "name": "Mochi Azul Luar",
       "category": "cats",
       "subCategory": "skin",
-      "price": 95,
+      "price": 320,
       "description": "Mistura cósmica de lavanda e mirtilo estelar.",
       "animations": {
         "idle": {
@@ -1470,7 +1462,7 @@
       "name": "Mochi Verde Matcha",
       "category": "cats",
       "subCategory": "skin",
-      "price": 100,
+      "price": 350,
       "description": "Calmo e zen como uma xícara de chá verde quentinho.",
       "animations": {
         "idle": {
@@ -1516,7 +1508,7 @@
       "name": "Mochi Lavanda",
       "category": "cats",
       "subCategory": "skin",
-      "price": 110,
+      "price": 380,
       "description": "Tons suaves de lilás com essência relaxante.",
       "animations": {
         "idle": {
@@ -1754,7 +1746,7 @@
       "name": "Mochi Cacau Quente",
       "category": "cats",
       "subCategory": "skin",
-      "price": 105,
+      "price": 350,
       "description": "Chocolate cremoso para dias frios de foco.",
       "animations": {
         "idle": {
@@ -1841,7 +1833,7 @@
           "fps": 5
         }
       },
-      "previewScale": 2.0
+      "previewScale": 2
     },
     {
       "id": "cat_sec_dino_gold",
@@ -1889,7 +1881,7 @@
           "fps": 5
         }
       },
-      "previewScale": 2.0
+      "previewScale": 2
     },
     {
       "id": "cat_sec_dino_purple",
@@ -1937,14 +1929,14 @@
           "fps": 5
         }
       },
-      "previewScale": 2.0
+      "previewScale": 2
     },
     {
       "id": "cat_black",
       "name": "Salem Pretinho",
       "category": "cats",
       "subCategory": "skin",
-      "price": 70,
+      "price": 230,
       "starter": false,
       "description": "Um void pretinho aveludado com olhinhos âmbar brilhantes.",
       "animations": {
@@ -1991,7 +1983,7 @@
       "name": "Cinza Nevado",
       "category": "cats",
       "subCategory": "skin",
-      "price": 55,
+      "price": 200,
       "starter": false,
       "description": "Cinza azulado elegante com olhar esmeralda.",
       "animations": {
@@ -2038,7 +2030,7 @@
       "name": "Ruivinho Marmelada",
       "category": "cats",
       "subCategory": "skin",
-      "price": 55,
+      "price": 200,
       "starter": false,
       "description": "Laranjinha por inteiro, adora cochilar no sol.",
       "animations": {
@@ -2085,7 +2077,7 @@
       "name": "Calico Tricolor",
       "category": "cats",
       "subCategory": "skin",
-      "price": 75,
+      "price": 250,
       "starter": false,
       "description": "Branco com manchinhas preta e laranja da sorte.",
       "animations": {
@@ -2132,7 +2124,7 @@
       "name": "Dona Galinha",
       "category": "cats",
       "subCategory": "skin",
-      "price": 90,
+      "price": 280,
       "starter": false,
       "description": "Cisca o quarto, choca tarefas e bica com carinho. Cocoricó!",
       "animations": {
@@ -2181,52 +2173,49 @@
       "name": "Coelhinho Saltitante",
       "category": "pets",
       "subCategory": "amigo",
-      "price": 85,
+      "price": 320,
       "description": "Um amiguinho coelho que fica pulando alegremente pelo quarto!",
       "src": "assets/sprites/pet_bunny.png",
       "frames": 8,
       "fw": 32,
       "fh": 32,
       "fps": 7,
-      "scale": 1.25,
-      "premiumOnly": true
+      "scale": 1.25
     },
     {
       "id": "pet_golden",
       "name": "Golden Retriever",
       "category": "pets",
       "subCategory": "amigo",
-      "price": 130,
+      "price": 480,
       "description": "Cachorrinho dócil e leal que passeia fazendo companhia para o seu gato.",
       "src": "assets/sprites/pet_golden.png",
       "frames": 10,
       "fw": 64,
       "fh": 64,
       "fps": 7,
-      "scale": 1.25,
-      "premiumOnly": true
+      "scale": 1.25
     },
     {
       "id": "pet_zombie_hand",
       "name": "Mãozinha Amiga",
       "category": "pets",
       "subCategory": "amigo",
-      "price": 95,
+      "price": 380,
       "description": "Bônus divertido de Halloween que caminha dando apoio moral!",
       "src": "assets/sprites/pet_zombie_hand.png",
       "frames": 25,
       "fw": 32,
       "fh": 32,
       "fps": 9,
-      "scale": 2.0,
-      "premiumOnly": true
+      "scale": 2
     },
     {
       "id": "pet_chicks",
       "name": "Trio Pintinhos",
       "category": "pets",
       "subCategory": "pet",
-      "price": 60,
+      "price": 240,
       "starter": false,
       "description": "Três bolinhas amarelas fofinhas pulando e piando atrás de você!",
       "src": "assets/sprites/pet_chicks.png",
@@ -2242,7 +2231,7 @@
       "name": "Coroinha Real",
       "category": "hats",
       "subCategory": "chapeu",
-      "price": 65,
+      "price": 175,
       "image": "assets/items/hat_crown.png",
       "width": 24,
       "height": 20,
@@ -2253,7 +2242,7 @@
       "name": "Chapéu Mestre Cuca",
       "category": "hats",
       "subCategory": "chapeu",
-      "price": 45,
+      "price": 110,
       "image": "assets/items/hat_chef.png",
       "width": 24,
       "height": 20,
@@ -2264,7 +2253,7 @@
       "name": "Chapéu de Mago",
       "category": "hats",
       "subCategory": "chapeu",
-      "price": 70,
+      "price": 185,
       "image": "assets/items/hat_wizard.png",
       "width": 24,
       "height": 20,
@@ -2275,7 +2264,7 @@
       "name": "Lacinho Rosa Doce",
       "category": "hats",
       "subCategory": "chapeu",
-      "price": 30,
+      "price": 75,
       "image": "assets/items/hat_bow_pink.png",
       "width": 24,
       "height": 20,
@@ -2286,7 +2275,7 @@
       "name": "Brotinho da Sorte",
       "category": "hats",
       "subCategory": "chapeu",
-      "price": 25,
+      "price": 65,
       "image": "assets/items/hat_sprout.png",
       "width": 24,
       "height": 20,
@@ -2297,7 +2286,7 @@
       "name": "Cartola Elegante",
       "category": "hats",
       "subCategory": "chapeu",
-      "price": 60,
+      "price": 155,
       "image": "assets/items/hat_tophat.png",
       "width": 24,
       "height": 20,
@@ -2308,7 +2297,7 @@
       "name": "Chapéu de Palha",
       "category": "hats",
       "subCategory": "chapeu",
-      "price": 40,
+      "price": 95,
       "image": "assets/items/hat_straw.png",
       "width": 24,
       "height": 20,
@@ -2319,7 +2308,7 @@
       "name": "Boina de Artista",
       "category": "hats",
       "subCategory": "chapeu",
-      "price": 50,
+      "price": 125,
       "image": "assets/items/hat_beret.png",
       "width": 24,
       "height": 20,
@@ -2330,7 +2319,7 @@
       "name": "Headphone Lo-Fi",
       "category": "hats",
       "subCategory": "chapeu",
-      "price": 75,
+      "price": 200,
       "image": "assets/items/hat_headphones.png",
       "width": 24,
       "height": 20,
@@ -2341,7 +2330,7 @@
       "name": "Auréola de Anjinho",
       "category": "hats",
       "subCategory": "chapeu",
-      "price": 80,
+      "price": 220,
       "image": "assets/items/hat_halo.png",
       "width": 24,
       "height": 20,

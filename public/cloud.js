@@ -3,7 +3,7 @@
    ============================================================================ */
 
 (function () {
-  const APP_VERSION = '0.2.2';
+  const APP_VERSION = '0.2.3';
   const GITHUB_LATEST_API = 'https://api.github.com/repos/ruishalm/PurrModoro/releases/latest';
   const GITHUB_RELEASES_URL = 'https://github.com/ruishalm/PurrModoro/releases/latest';
   const WEB_APP_URL = 'https://purrrmodoro.web.app';
@@ -69,11 +69,11 @@
     'theme_sec_starlight',
   ];
 
-  const STREAK_DAY_REWARDS = [15, 20, 25, 30, 40, 50, 75];
+  const STREAK_DAY_REWARDS = [10, 15, 20, 25, 30, 40, 60];
 
   const SUPPORTER_PLAN = {
     id: 'supporter_monthly',
-    monthlyCoins: 500,
+    monthlyCoins: 300,
     priceBRL: 'R$ 14,90/mês',
     priceUSD: 'US$ 2.99/mo',
   };
@@ -138,9 +138,9 @@
       loginSyncNowBtn: '🔄 Sincronizar Agora',
       loginLogoutBtn: 'Sair da conta',
       supportHeroTitle: '💖 Adote um Dev (Clube VIP)',
-      supportHeroDesc: '+500 🪙 todo mês + 1 Brinde Secreto Exclusivo aleatório de uma coleção oculta com 24 itens (2 anos sem repetir!)',
+      supportHeroDesc: '+20% moedas em todo foco + Cafeteira Moka grátis + +300 🪙/mês + 1 Brinde Secreto exclusivo todo mês!',
       supportSubscribeBtn: '💖 Assinar Adote um Dev',
-      supportClaimMonthlyBtn: '🎁 Abrir Brinde Mensal (+500 🪙)',
+      supportClaimMonthlyBtn: '🎁 Abrir Brinde Mensal (+300 🪙)',
       supportGatewayPt: 'Pagamento em R$ via Mercado Pago (PIX ou Cartão)',
       supportGatewayEn: 'Checkout in US$ via Stripe',
       supportPacksTitle: '🪙 Pacotes Avulsos de Moedinhas',
@@ -190,9 +190,9 @@
       loginSyncNowBtn: '🔄 Sync Now',
       loginLogoutBtn: 'Sign Out',
       supportHeroTitle: '💖 Adopt a Dev (Monthly VIP)',
-      supportHeroDesc: '+500 🪙 every month + 1 Random Secret Gift from a hidden 24-asset vault (2 full years of unique drops!)',
+      supportHeroDesc: '+20% coins on every focus + free Moka Coffee + +300 🪙/month + 1 random exclusive Secret Gift every month!',
       supportSubscribeBtn: '💖 Join Adopt a Dev',
-      supportClaimMonthlyBtn: '🎁 Open Monthly Gift (+500 🪙)',
+      supportClaimMonthlyBtn: '🎁 Open Monthly Gift (+300 🪙)',
       supportGatewayPt: 'BRL Checkout via Mercado Pago (PIX / Card)',
       supportGatewayEn: 'Global USD Checkout via Stripe',
       supportPacksTitle: '🪙 Coin Top-Up Packs',
@@ -589,17 +589,7 @@
     state.unlockedThemes = Array.from(new Set(['cozy', ...(state.unlockedThemes || []), ...remoteThemes]));
     state.unlockedSecretIds = Array.from(new Set([...(state.unlockedSecretIds || []), ...remoteSecrets]));
 
-    const userEmail = (state.cloudUser?.email || remote.email || '').trim().toLowerCase();
-    if (userEmail === 'melanciacomics@gmail.com') {
-      state.supporter = {
-        active: true,
-        since: state.supporter?.since || remote.supporter?.since || '2026-11-19T00:00:00.000Z',
-        lastClaimMonth: state.supporter?.lastClaimMonth || remote.supporter?.lastClaimMonth || null,
-        isLifetime: true,
-      };
-      if (!state.unlockedCats.includes('cat_chicken')) state.unlockedCats.push('cat_chicken');
-      if (!state.unlockedPets.includes('pet_chicks')) state.unlockedPets.push('pet_chicks');
-    } else if (remote.supporter?.active || state.supporter?.active) {
+    if (remote.supporter?.active || state.supporter?.active) {
       state.supporter = {
         active: Boolean(state.supporter?.active || remote.supporter?.active),
         since: remote.supporter?.since || state.supporter?.since || null,
@@ -713,6 +703,45 @@
     return { id: chosenId, kind: 'unknown', entry: null };
   }
 
+  async function syncAccountPerks() {
+    if (!ensureFirebaseInitialized() || !window.firebase?.functions) {
+      return { ok: false, reason: 'firebase-unavailable' };
+    }
+    try {
+      const authUser = await waitForFirebaseAuthReady();
+      if (!authUser) {
+        return { ok: false, reason: 'auth-expired' };
+      }
+      const callable = window.firebase.functions().httpsCallable('syncAccountPerks');
+      const res = await callable();
+      return { ok: true, data: res?.data || {} };
+    } catch (err) {
+      console.warn('syncAccountPerks warning:', err?.message);
+      return { ok: false, error: err?.message || 'perks-error' };
+    }
+  }
+
+  async function claimMonthlySupporterDrop() {
+    if (!ensureFirebaseInitialized() || !window.firebase?.functions) {
+      return { ok: false, code: 'unavailable', error: 'Firebase Functions indisponível.' };
+    }
+    try {
+      const authUser = await waitForFirebaseAuthReady();
+      if (!authUser) {
+        return { ok: false, code: 'unauthenticated', error: 'Faça login com Google novamente.' };
+      }
+      const callable = window.firebase.functions().httpsCallable('claimMonthlySupporterDrop');
+      const res = await callable();
+      return { ok: true, data: res?.data || {} };
+    } catch (err) {
+      return {
+        ok: false,
+        code: String(err?.code || 'unknown'),
+        error: err?.message || 'Não foi possível resgatar o brinde mensal.',
+      };
+    }
+  }
+
   async function startCheckout(productId, lang = 'pt') {
     if (
       ensureFirebaseInitialized() &&
@@ -768,6 +797,8 @@
     mergeCloudProfileIntoState,
     pullFromCloudIntoState,
     pullAndSyncCloudState,
+    syncAccountPerks,
+    claimMonthlySupporterDrop,
     startCheckout,
     grantNextSecretDrop,
   };

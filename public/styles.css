@@ -2356,4 +2356,350 @@ body.is-web-browser .compact-view {
   text-align: right;
 }
 
+/* =========================================================
+   AMASSAR PÃOZINHO — PAUSA DE CUIDADO (ANTI-LER)
+   ========================================================= */
+.antiler-prompt-card {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 600;
+  overflow: visible;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 3px solid var(--border-dark);
+  border-radius: 12px;
+  padding: 15px 14px 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#roomCanvas.antiler-prompt-open .is-main-cat {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.antiler-cat-seat {
+  position: absolute;
+  bottom: calc(100% - 17px);
+  right: 18px;
+  width: 115px;
+  height: 138px;
+  image-rendering: pixelated;
+  pointer-events: none;
+  transform-origin: bottom center;
+  z-index: 2;
+}
+
+.antiler-cat-speech {
+  position: absolute;
+  top: auto;
+  bottom: calc(100% + 92px);
+  right: 12px;
+  left: auto;
+  transform: none;
+  max-width: calc(100% - 24px);
+  z-index: 3;
+  pointer-events: none;
+  white-space: normal;
+  text-align: center;
+}
+
+.antiler-cat-speech::after {
+  left: auto;
+  right: 54px;
+  transform: none;
+}
+
+@keyframes antiLerCatApproach {
+  0% {
+    transform: translateY(-26px) scale(0.54);
+    opacity: 0.7;
+  }
+  68% {
+    transform: translateY(-8px) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.antiler-cat-seat.is-approaching {
+  animation: antiLerCatApproach 780ms ease-out forwards;
+}
+
+.antiler-badge {
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1.5px solid var(--border-mid);
+  color: var(--text-main);
+}
+
+.antiler-prompt-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.antiler-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.antiler-settings-row {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 2px dashed var(--border-mid);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.antiler-settings-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.antiler-settings-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.antiler-select {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 2px solid var(--border-mid);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.antiler-ondemand-btn {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  border-style: dashed;
+}
+
+.flex-modal-card {
+  max-width: 460px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.flex-head-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.flex-pet-preview {
+  width: 46px;
+  height: 56px;
+  image-rendering: pixelated;
+  background: var(--bg-card);
+  border: 2px solid var(--border-mid);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.flex-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flex-option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.flex-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.flex-chip-row .preset-chip.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--border-dark);
+}
+
+.flex-tutorial-hint {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  border: 2px solid var(--border-mid);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.flex-ergo-note {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.flex-phase-banner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 2px solid var(--border-mid);
+  border-radius: 10px;
+  padding: 7px 11px;
+}
+
+.flex-phase-banner strong {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.flex-progress-track {
+  height: 8px;
+}
+
+.flex-stage-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: var(--bg-card);
+  border: 3px solid var(--border-dark);
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 380 / 400;
+}
+
+#flexStageCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.flex-hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+.flex-play-tip {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.flex-hud-bar .px-btn {
+  flex: 1;
+  min-width: 72px;
+  padding: 7px 8px;
+  font-size: 11.5px;
+}
+
+.flex-done-box {
+  background: var(--bg-card);
+  border: 2px solid var(--border-mid);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.flex-done-box h4 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.flex-support-note {
+  background: var(--accent-soft);
+  border: 2px dashed var(--border-mid);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.flex-support-note p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.flex-vip-thanks {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.flex-done-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.flex-done-actions .px-btn {
+  flex: 1;
+}
+
+@media (max-width: 480px) {
+  .antiler-prompt-card {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 10px;
+  }
+
+  .flex-modal-card {
+    padding: 12px;
+  }
+
+  .flex-done-actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flex-pet-preview,
+  #flexStageCanvas,
+  .antiler-cat-seat.is-approaching {
+    transition: none;
+    animation: none;
+  }
+}
+
 

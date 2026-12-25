@@ -8,7 +8,7 @@ Um **Idle Game + Timer Pomodoro** em pixel art para Windows e Web onde seu gatin
 
 ## 📥 Download & Instalação (Windows)
 
-### Opção 1 — Executável `.exe` Pronto — v0.1.5 (`v0.1.5`)
+### Opção 1 — Executável `.exe` Pronto (`v0.2.3`)
 
 Baixe e execute direto no Windows sem precisar de Node.js pela página de [GitHub Releases](https://github.com/ruishalm/PurrModoro/releases):
 
@@ -114,11 +114,11 @@ A recompensa escala diretamente com a duração da sua task:
 
 | Fase | Regra Base | Bônus de Duração Longa | Exemplos |
 | :--- | :--- | :--- | :--- |
-| **🍅 Foco** | **2 moedas / min** | `+20%` em tasks **≥ 25 min** • `+40%` em tasks **≥ 45 min** | `5m = 10` • `15m = 30` • `20m = 40` • `25m = 55` • `50m = 120` 🪙 |
-| **☕ Pausa Curta** | **1 moeda / min** | — | `3m = 3` • `5m = 5` • `10m = 10` 🪙 |
-| **🌙 Pausa Longa** | **~1.2x min** | — | `10m = 12` • `15m = 18` • `20m = 24` 🪙 |
+| **🍅 Foco** | **1 moeda / min** | `+10%` em tasks **≥ 25 min** • `+20%` em tasks **≥ 45 min** | `5m = 5` • `15m = 15` • `25m = 28` • `50m = 60` 🪙 |
+| **☕ Pausa Curta** | **1 moeda / 5 min** | mínimo 1 moeda | `5m = 1` • `10m = 2` 🪙 |
+| **🌙 Pausa Longa** | **1 moeda / 5 min** | mínimo 1 moeda | `15m = 3` • `20m = 4` 🪙 |
 
-> Bônus de café (*Latte `+25%`* / *Moka `+50%`*) multiplicam o valor total do próximo foco concluído!
+> Apoiadores VIP (**Adote um Dev**) ganham **`+20%` moedas em todo foco** + **Cafeteira Moka grátis** + `+300 🪙/mês`! Bônus de café continuam multiplicando o próximo foco concluído.
 
 ---
 

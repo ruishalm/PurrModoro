@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld('purrAPI', {
   saveState: (state) => ipcRenderer.invoke('save-state', state),
   hideToTray: () => ipcRenderer.invoke('hide-to-tray'),
   quitApp: () => ipcRenderer.invoke('quit-app'),
+  openExternal: (url) => ipcRenderer.invoke('open-external', url),
   googleSignIn: () => ipcRenderer.invoke('purr:google-sign-in'),
   installUpdate: () => ipcRenderer.invoke('purr:install-update'),
   onUpdateStatus: (callback) => {
