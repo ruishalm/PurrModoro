@@ -632,7 +632,8 @@ input {
   height: 32px;
 }
 
-.header-titles h1 {
+.header-titles h1,
+.header-titles .app-title {
   margin: 0;
   font-size: 16px;
   font-weight: 900;
@@ -2071,6 +2072,8 @@ body.is-web-browser .compact-view {
 .web-landing-hero,
 .web-landing-footer {
   width: min(880px, 100%);
+  margin-left: auto;
+  margin-right: auto;
   background: var(--bg-panel);
   border: 3.5px solid var(--border-dark);
   border-radius: 14px;
@@ -2097,6 +2100,7 @@ body.is-web-browser .compact-view {
   padding: 4px;
 }
 
+.web-hero-text h1,
 .web-hero-text h2 {
   margin: 0 0 4px;
   font-size: 18px;
@@ -2109,6 +2113,35 @@ body.is-web-browser .compact-view {
   font-size: 13px;
   line-height: 1.45;
   color: var(--text-muted);
+}
+
+.web-landing-copy {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.web-landing-copy p {
+  margin: 0 0 8px;
+}
+
+.web-landing-copy ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.web-landing-copy strong {
+  color: var(--text-main);
+}
+
+/* Landing é só da web: no app Electron ela nunca aparece.
+   Na web ela já nasce visível no HTML, sem depender de JS. */
+html.is-electron #webLandingHero,
+html.is-electron #webLandingFooter {
+  display: none !important;
 }
 
 .web-hero-actions {
@@ -2204,7 +2237,6 @@ body.is-web-browser .compact-view {
     gap: 12px;
   }
 
-  body.is-web-browser #webLandingHero,
   body.is-web-browser #webPromoBanner {
     display: none !important;
   }

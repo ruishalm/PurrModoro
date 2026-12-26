@@ -7,24 +7,75 @@
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self' https://*.gstatic.com https://apis.google.com https://accounts.google.com https://*.firebaseapp.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.gstatic.com https://*.firebaseio.com https://*.firebaseapp.com https://*.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://accounts.google.com https://apis.google.com https://api.github.com https://www.google-analytics.com https://analytics.google.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://apis.google.com;" />
   <title>PurrModoro — Gatinho de Foco</title>
+  <meta name="description" content="Idle game + Pomodoro em pixel art com gatinho: quartinho isométrico, widget perto do relógio do Windows e pausa anti-LER Amassar Pãozinho. Jogue no navegador." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://purrrmodoro.web.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PurrModoro" />
+  <meta property="og:title" content="PurrModoro — Gatinho de Foco" />
+  <meta property="og:description" content="Idle game + Pomodoro em pixel art com gatinho: quartinho isométrico, widget perto do relógio do Windows e pausa anti-LER Amassar Pãozinho. Jogue no navegador." />
+  <meta property="og:url" content="https://purrrmodoro.web.app/" />
+  <meta property="og:image" content="https://purrrmodoro.web.app/assets/ui/tray_icon.png" />
+  <meta property="og:image:alt" content="Gatinho em pixel art do PurrModoro" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PurrModoro — Gatinho de Foco" />
+  <meta name="twitter:description" content="Idle game + Pomodoro em pixel art com gatinho: quartinho isométrico, widget perto do relógio do Windows e pausa anti-LER Amassar Pãozinho. Jogue no navegador." />
+  <meta name="twitter:image" content="https://purrrmodoro.web.app/assets/ui/tray_icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PurrModoro",
+    "alternateName": "PurrModoro — Gatinho de Foco",
+    "url": "https://purrrmodoro.web.app/",
+    "description": "Idle game + Pomodoro em pixel art com gatinho: quartinho isométrico, widget perto do relógio do Windows e pausa anti-LER Amassar Pãozinho. Jogue no navegador.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Windows, Web",
+    "inLanguage": "pt-BR",
+    "isAccessibleForFree": true,
+    "image": "https://purrrmodoro.web.app/assets/ui/tray_icon.png",
+    "downloadUrl": "https://github.com/ruishalm/PurrModoro/releases",
+    "author": {
+      "@type": "Person",
+      "name": "ruishalm",
+      "url": "https://github.com/ruishalm"
+    }
+  }
+  </script>
   <link rel="icon" type="image/png" href="assets/ui/tray_icon.png" />
-  <link rel="stylesheet" href="styles.css?v=0.2.3" />
-  <script src="boot.js?v=0.2.3"></script>
+  <link rel="stylesheet" href="styles.css?v=0.2.3-seo-20261226" />
+  <script src="boot.js?v=0.2.3-seo-20261226"></script>
 </head>
 
 <body class="mode-compact theme-cozy">
 
   <!-- HERO DO MINI SITE WEB (visível apenas no navegador) -->
-  <section id="webLandingHero" class="web-landing-hero hidden">
+  <section id="webLandingHero" class="web-landing-hero">
     <div class="web-hero-head">
       <img src="assets/ui/tray_icon.png" alt="PurrModoro" class="web-hero-icon" />
       <div class="web-hero-text">
-        <h2 id="webHeroTitle">PurrModoro — Seu Gatinho de Foco em Pixel Art 🐾</h2>
+        <h1 id="webHeroTitle">PurrModoro — Seu Gatinho de Foco em Pixel Art 🐾</h1>
         <p id="webHeroSubtitle">
           Teste o quartinho isométrico e o timer Pomodoro aqui mesmo no navegador! No app de Windows (.exe), seu gatinho
           caminha livre perto do relógio da bandeja, inicia junto com o PC e sincroniza tudo na nuvem.
         </p>
       </div>
+    </div>
+    <div class="web-landing-copy" lang="pt-BR">
+      <p>
+        Este é o <strong>PurrModoro do gatinho em pixel art</strong>: um idle game junto com um timer Pomodoro
+        regulável, feito com carinho para acompanhar suas tarefas sem virar mais uma aba gritando por atenção.
+        Se você procurava outro app com nome parecido, o daqui é o do quartinho isométrico e do widget no Windows.
+      </p>
+      <ul>
+        <li><strong>Foco que vira quartinho:</strong> conclua ciclos de Pomodoro, ganhe moedinhas e monte um quarto
+          isométrico com móveis, temas, chapéus e amigos pets, arrastando tudo do seu jeito.</li>
+        <li><strong>Widget no Windows:</strong> no app para Windows, o gatinho caminha perto do relógio da barra de
+          tarefas e pode iniciar junto com o PC. Aqui no navegador, dá para testar o timer e o quartinho.</li>
+        <li><strong>Pausa anti-LER Amassar Pãozinho:</strong> na pausa, um joguinho de ritmo convida a abrir e fechar
+          os dedos das mãos e dos pés, como gatinho amassando pão, para lembrar de se mexer um pouco.</li>
+      </ul>
     </div>
     <div class="web-hero-actions">
       <a id="webHeroDownloadBtn" class="px-btn px-btn-primary web-dl-link"
@@ -129,7 +180,7 @@
       <div class="header-left drag-region">
         <img src="assets/ui/tray_icon.png" alt="" class="header-cat-icon" />
         <div class="header-titles">
-          <h1>PurrModoro</h1>
+          <p class="app-title">PurrModoro</p>
           <span class="subtitle">Pomodoro Cozy & Quartinho do Gato</span>
         </div>
       </div>
@@ -507,7 +558,7 @@
   </div>
 
   <!-- RODAPÉ DE DESTAQUES DO MINI SITE WEB (visível apenas no navegador) -->
-  <footer id="webLandingFooter" class="web-landing-footer hidden">
+  <footer id="webLandingFooter" class="web-landing-footer">
     <div class="web-feature-grid">
       <div class="web-feature-card">
         <strong id="webFeature1Title">🐾 Modo Relógio no Windows</strong>
@@ -528,6 +579,11 @@
         <strong id="webFeature4Title">💖 23 Bichinhos &amp; 27 Chapéus</strong>
         <span id="webFeature4Desc">Inclui Dino Verde, novas cores gratuitas e clube Adote um Dev com 24 brindes
           secretos.</span>
+      </div>
+      <div class="web-feature-card">
+        <strong>🐾 Pausa Anti-LER Amassar Pãozinho</strong>
+        <span>Na pausa do Pomodoro, abra e feche os dedos das mãos e dos pés no ritmo, como gatinho amassando
+          pão.</span>
       </div>
     </div>
     <div class="web-footer-meta">
